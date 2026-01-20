@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StarlinkConnect | Rental Starlink Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --space: #0B0D21;
+            --neon: #00D4FF;
+            --purple: #8A2BE2;
+            --white: #FFFFFF;
+            --gray: #A0A0C0;
+            --card-bg: rgba(16, 18, 40, 0.8);
+            --gradient: linear-gradient(135deg, #00D4FF 0%, #8A2BE2 100%);
+            --gradient-dark: linear-gradient(135deg, #0B0D21 0%, #1A1B3E 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--space);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+            background: rgba(11, 13, 33, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .logo-icon {
+            color: var(--neon);
+            font-size: 28px;
+        }
+
+        .logo span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--white);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .cta-nav {
+            background: var(--gradient);
+            color: var(--space);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-nav:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80') center/cover no-repeat;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #00D4FF, #8A2BE2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: var(--space);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--neon);
+            transform: translateY(-5px);
+        }
+
+        /* Devices Section */
+        .devices {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .devices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .device-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .device-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        .device-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .device-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .device-card:hover .device-img img {
+            transform: scale(1.1);
+        }
+
+        .device-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gradient);
+            color: var(--space);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .device-info {
+            padding: 25px;
+        }
+
+        .device-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+
+        .device-info p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .device-specs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .spec {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .spec i {
+            color: var(--neon);
+        }
+
+        .device-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .btn-rent {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--neon);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-rent:hover {
+            background: rgba(0, 212, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Packages Section */
+        .packages {
+            padding: 100px 0;
+            background: var(--gradient-dark);
+            position: relative;
+        }
+
+        .packages::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80') center/cover no-repeat;
+            opacity: 0.05;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .package-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(138, 43, 226, 0.3);
+        }
+
+        .package-card.popular {
+            border: 2px solid var(--purple);
+            transform: scale(1.05);
+        }
+
+        .package-card.popular::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--purple);
+            color: white;
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .package-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 30px;
+            color: var(--neon);
+        }
+
+        .package-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+
+        .package-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .package-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .package-features li i {
+            color: var(--neon);
+        }
+
+        .btn-package {
+            width: 100%;
+            padding: 15px;
+            border-radius: 30px;
+            background: var(--gradient);
+            color: var(--space);
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-package:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Rental Form */
+        .rental-form-section {
+            padding: 100px 0;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--white);
+            font-family: 'Space Grotesk', sans-serif;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--neon);
+            box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.2);
+        }
+
+        .selected-device {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(0, 212, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.1);
+        }
+
+        .selected-device img {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .device-details h4 {
+            margin-bottom: 5px;
+            color: var(--white);
+        }
+
+        .device-details p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            grid-column: span 2;
+        }
+
+        .total-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .submit-btn {
+            padding: 15px 40px;
+            background: var(--gradient);
+            color: var(--space);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gradient-dark);
+            padding: 80px 0 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--white);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--gradient);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--neon);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--gradient);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            animation: modalAppear 0.3s ease;
+        }
+
+        @keyframes modalAppear {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--gray);
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--neon);
+        }
+
+        .modal h3 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .modal p {
+            color: var(--gray);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            
+            .form-footer {
+                grid-column: span 1;
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .package-card.popular {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .cta-nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .form-container {
+                padding: 30px 20px;
+            }
+            
+            .mobile-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100%;
+                background: var(--gradient-dark);
+                padding: 80px 30px 30px;
+                transition: right 0.3s ease;
+                z-index: 999;
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+            }
+            
+            .mobile-menu.active {
+                right: 0;
+            }
+            
+            .mobile-menu-links {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                margin-bottom: 30px;
+            }
+            
+            .mobile-menu-links a {
+                color: var(--white);
+                text-decoration: none;
+                font-size: 1.1rem;
+                padding: 10px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .mobile-menu-cta {
+                background: var(--gradient);
+                color: var(--space);
+                padding: 15px;
+                border-radius: 30px;
+                text-align: center;
+                text-decoration: none;
+                font-weight: 600;
+                display: block;
+            }
+            
+            .close-menu {
+                position: absolute;
+                top: 25px;
+                right: 25px;
+                background: none;
+                border: none;
+                color: var(--white);
+                font-size: 24px;
+                cursor: pointer;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .devices-grid, .packages-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .device-specs {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <i class="fas fa-satellite-dish logo-icon"></i>
+                    <span>StarlinkConnect</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="#home" class="active">Beranda</a>
+                    <a href="#devices">Perangkat</a>
+                    <a href="#packages">Paket</a>
+                    <a href="#rental">Sewa</a>
+                    <a href="#contact">Kontak</a>
+                </div>
+                
+                <a href="#rental" class="cta-nav">Sewa Sekarang</a>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <button class="close-menu" id="closeMenu">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="mobile-menu-links">
+                <a href="#home">Beranda</a>
+                <a href="#devices">Perangkat</a>
+                <a href="#packages">Paket</a>
+                <a href="#rental">Sewa</a>
+                <a href="#contact">Kontak</a>
+            </div>
+            <a href="#rental" class="mobile-menu-cta">Sewa Sekarang</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Internet Satelit Ultra Cepat di Mana Saja</h1>
+                <p>Rental perangkat Starlink untuk kebutuhan internet prioritas Anda. Cocok untuk lokasi terpencil, acara outdoor, dan backup koneksi utama dengan kecepatan hingga 200 Mbps.</p>
+                <div class="hero-btns">
+                    <a href="#devices" class="btn btn-primary">
+                        <i class="fas fa-satellite"></i>
+                        Lihat Perangkat
+                    </a>
+                    <a href="#rental" class="btn btn-secondary">
+                        <i class="fas fa-calendar-alt"></i>
+                        Sewa Sekarang
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Devices Section -->
+    <section class="devices" id="devices">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pilih Perangkat Starlink</h2>
+                <p>Tersedia berbagai model Starlink untuk kebutuhan berbeda. Semua perangkat dalam kondisi terbaik dan siap digunakan.</p>
+            </div>
+            
+            <div class="devices-grid">
+                <!-- Device 1 -->
+                <div class="device-card" data-device="starlink-standard">
+                    <div class="device-img">
+                        <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1442&q=80" alt="Starlink Standard">
+                        <div class="device-badge">Tersedia</div>
+                    </div>
+                    <div class="device-info">
+                        <h3>Starlink Standard</h3>
+                        <p>Perangkat standar untuk penggunaan rumahan dan bisnis kecil dengan cakupan optimal.</p>
+                        <div class="device-specs">
+                            <div class="spec">
+                                <i class="fas fa-bolt"></i>
+                                <span>Up to 150 Mbps</span>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-wifi"></i>
+                                <span>Low Latency</span>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-sun"></i>
+                                <span>All Weather</span>
+                            </div>
+                        </div>
+                        <div class="device-price">
+                            <div class="price">Rp 1.2jt/minggu</div>
+                            <button class="btn-rent" data-device="starlink-standard">Pilih</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Device 2 -->
+                <div class="device-card" data-device="starlink-premium">
+                    <div class="device-img">
+                        <img src="https://images.unsplash.com/photo-1614732414444-096e5f1122d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Starlink Premium">
+                        <div class="device-badge">Populer</div>
+                    </div>
+                    <div class="device-info">
+                        <h3>Starlink Premium</h3>
+                        <p>Untuk kebutuhan bisnis dan gaming dengan kecepatan maksimal dan latensi terendah.</p>
+                        <div class="device-specs">
+                            <div class="spec">
+                                <i class="fas fa-bolt"></i>
+                                <span>Up to 250 Mbps</span>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-gamepad"></i>
+                                <span>Gaming Ready</span>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Priority Access</span>
+                            </div>
+                        </div>
+                        <div class="device-price">
+                            <div class="price">Rp 2.5jt/minggu</div>
+                            <button class="btn-rent" data-device="starlink-premium">Pilih</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Device 3 -->
+                <div class="device-card" data-device="starlink-portable">
+                    <div class="device-img">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Starlink Portable">
+                        <div class="device-badge">Portable</div>
+                    </div>
+                    <div class="device-info">
+                        <h3>Starlink Portable</h3>
+                        <p>Desain ringkas dan mudah dibawa untuk kegiatan outdoor, camping, dan perjalanan.</p>
+                        <div class="device-specs">
+                            <div class="spec">
+                                <i class="fas fa-weight"></i>
+                                <span>Lightweight</span>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-battery-full"></i>
+                                <span>Battery Option</span>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-hiking"></i>
+                                <span>Outdoor Ready</span>
+                            </div>
+                        </div>
+                        <div class="device-price">
+                            <div class="price">Rp 1.8jt/minggu</div>
+                            <button class="btn-rent" data-device="starlink-portable">Pilih</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="packages" id="packages">
+        <div class="container">
+            <div class="section-title">
+                <h2>Paket Penyewaan</h2>
+                <p>Pilih durasi sewa yang sesuai dengan kebutuhan Anda. Harga sudah termasuk perangkat dan akses internet.</p>
+            </div>
+            
+            <div class="packages-grid">
+                <!-- Package 1 -->
+                <div class="package-card">
+                    <div class="package-icon">
+                        <i class="fas fa-calendar-day"></i>
+                    </div>
+                    <h3>Paket Harian</h3>
+                    <div class="package-price">Rp 350K</div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check"></i> Minimum 3 hari sewa</li>
+                        <li><i class="fas fa-check"></i> Kuota unlimited</li>
+                        <li><i class="fas fa-check"></i> Setup & instalasi</li>
+                        <li><i class="fas fa-check"></i> Dukungan teknis dasar</li>
+                        <li><i class="fas fa-check"></i> Cocok untuk acara singkat</li>
+                    </ul>
+                    <button class="btn-package" data-package="daily">Pilih Paket</button>
+                </div>
+                
+                <!-- Package 2 -->
+                <div class="package-card popular">
+                    <div class="package-icon">
+                        <i class="fas fa-calendar-week"></i>
+                    </div>
+                    <h3>Paket Mingguan</h3>
+                    <div class="package-price">Rp 1.8JT</div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check"></i> 7 hari sewa</li>
+                        <li><i class="fas fa-check"></i> Kuota unlimited</li>
+                        <li><i class="fas fa-check"></i> Gratis pengantaran</li>
+                        <li><i class="fas fa-check"></i> Dukungan 24/7</li>
+                        <li><i class="fas fa-check"></i> Cocok untuk proyek</li>
+                    </ul>
+                    <button class="btn-package" data-package="weekly">Pilih Paket</button>
+                </div>
+                
+                <!-- Package 3 -->
+                <div class="package-card">
+                    <div class="package-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Paket Bulanan</h3>
+                    <div class="package-price">Rp 5.5JT</div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check"></i> 30 hari sewa</li>
+                        <li><i class="fas fa-check"></i> Kuota unlimited</li>
+                        <li><i class="fas fa-check"></i> Gratis pengantaran & penjemputan</li>
+                        <li><i class="fas fa-check"></i> Priority support</li>
+                        <li><i class="fas fa-check"></i> Garansi perangkat</li>
+                    </ul>
+                    <button class="btn-package" data-package="monthly">Pilih Paket</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rental Form -->
+    <section class="rental-form-section" id="rental">
+        <div class="container">
+            <div class="form-container">
+                <h2>Form Penyewaan Starlink</h2>
+                
+                <div id="selectedDeviceInfo" class="selected-device" style="display: none;">
+                    <img id="selectedDeviceImg" src="" alt="Selected Device">
+                    <div class="device-details">
+                        <h4 id="selectedDeviceName">Starlink Standard</h4>
+                        <p id="selectedDeviceDesc">Perangkat standar untuk penggunaan rumahan</p>
+                        <p id="selectedPackage">Paket: Mingguan (7 hari)</p>
+                    </div>
+                </div>
+                
+                <form id="rentalForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">Nama Lengkap</label>
+                            <input type="text" id="name" placeholder="Masukkan nama lengkap" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="nama@email.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Nomor Telepon</label>
+                            <input type="tel" id="phone" placeholder="0812-3456-7890" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="location">Lokasi Penggunaan</label>
+                            <select id="location" required>
+                                <option value="" disabled selected>Pilih lokasi</option>
+                                <option value="jakarta">Jakarta & Sekitarnya</option>
+                                <option value="jabar">Jawa Barat</option>
+                                <option value="jateng">Jawa Tengah</option>
+                                <option value="jatim">Jawa Timur</option>
+                                <option value="bali">Bali</option>
+                                <option value="other">Lainnya</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="address">Alamat Lengkap Pengiriman</label>
+                            <textarea id="address" rows="3" placeholder="Masukkan alamat lengkap untuk pengiriman perangkat" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="startDate">Tanggal Mulai Sewa</label>
+                            <input type="date" id="startDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="duration">Durasi Sewa</label>
+                            <select id="duration" required>
+                                <option value="" disabled selected>Pilih durasi</option>
+                                <option value="3">3 Hari (Paket Harian)</option>
+                                <option value="7">7 Hari (Paket Mingguan)</option>
+                                <option value="30">30 Hari (Paket Bulanan)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="notes">Catatan Tambahan (opsional)</label>
+                            <textarea id="notes" rows="3" placeholder="Kebutuhan khusus, lokasi dengan kondisi tertentu, dll."></textarea>
+                        </div>
+                        
+                        <div class="form-footer">
+                            <div class="total-price" id="totalPrice">Rp 0</div>
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-paper-plane"></i>
+                                Ajukan Sewa
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>StarlinkConnect</h3>
+                    <p>Penyedia layanan rental perangkat Starlink terpercaya di Indonesia. Memberikan solusi internet satelit untuk berbagai kebutuhan.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Layanan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#devices">Pilihan Perangkat</a></li>
+                        <li><a href="#packages">Paket Sewa</a></li>
+                        <li><a href="#rental">Form Penyewaan</a></li>
+                        <li><a href="#">Syarat & Ketentuan</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kontak</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Jakarta Tech Center, Lt. 5</li>
+                        <li><i class="fas fa-phone"></i> (021) 1234-5678</li>
+                        <li><i class="fas fa-envelope"></i> info@starlinkconnect.id</li>
+                        <li><i class="fab fa-whatsapp"></i> +62 812-3456-7890</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Jam Operasional</h3>
+                    <ul class="footer-links">
+                        <li>Senin - Jumat: 08:00 - 21:00</li>
+                        <li>Sabtu: 09:00 - 18:00</li>
+                        <li>Minggu: 10:00 - 16:00</li>
+                        <li>Support 24/7 via WhatsApp</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 StarlinkConnect. All rights reserved. Starlink adalah merek dagang SpaceX.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3>Penyewaan Berhasil Diajukan!</h3>
+            <p>Terima kasih telah mengajukan penyewaan Starlink. Tim kami akan menghubungi Anda dalam waktu 1x24 jam untuk konfirmasi dan proses lebih lanjut.</p>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="submit-btn" id="closeModalBtn">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+        
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.mobile-menu-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Device selection
+        const deviceCards = document.querySelectorAll('.device-card');
+        const selectedDeviceInfo = document.getElementById('selectedDeviceInfo');
+        const selectedDeviceImg = document.getElementById('selectedDeviceImg');
+        const selectedDeviceName = document.getElementById('selectedDeviceName');
+        const selectedDeviceDesc = document.getElementById('selectedDeviceDesc');
+        const selectedPackage = document.getElementById('selectedPackage');
+        
+        // Device data
+        const devices = {
+            'starlink-standard': {
+                name: 'Starlink Standard',
+                desc: 'Perangkat standar untuk penggunaan rumahan dan bisnis kecil dengan cakupan optimal.',
+                img: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1442&q=80',
+                prices: { '3': 1050000, '7': 1200000, '30': 4500000 }
+            },
+            'starlink-premium': {
+                name: 'Starlink Premium',
+                desc: 'Untuk kebutuhan bisnis dan gaming dengan kecepatan maksimal dan latensi terendah.',
+                img: 'https://images.unsplash.com/photo-1614732414444-096e5f1122d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80',
+                prices: { '3': 2250000, '7': 2500000, '30': 9000000 }
+            },
+            'starlink-portable': {
+                name: 'Starlink Portable',
+                desc: 'Desain ringkas dan mudah dibawa untuk kegiatan outdoor, camping, dan perjalanan.',
+                img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80',
+                prices: { '3': 1620000, '7': 1800000, '30': 6500000 }
+            }
+        };
+        
+        // Package selection
+        const packageBtns = document.querySelectorAll('.btn-package');
+        const durationSelect = document.getElementById('duration');
+        const totalPrice = document.getElementById('totalPrice');
+        
+        let selectedDevice = null;
+        let selectedPackageType = '7'; // Default to weekly
+        
+        // Device selection handler
+        deviceCards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (e.target.classList.contains('btn-rent') || e.target.closest('.btn-rent')) {
+                    const deviceId = card.dataset.device;
+                    selectDevice(deviceId);
+                    
+                    // Scroll to form
+                    document.getElementById('rental').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        
+        // Package selection handler
+        packageBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const packageType = btn.dataset.package;
+                
+                // Set duration based on package
+                if (packageType === 'daily') {
+                    durationSelect.value = '3';
+                } else if (packageType === 'weekly') {
+                    durationSelect.value = '7';
+                } else if (packageType === 'monthly') {
+                    durationSelect.value = '30';
+                }
+                
+                selectedPackageType = durationSelect.value;
+                updateTotalPrice();
+                
+                // Update selected package text
+                selectedPackage.textContent = `Paket: ${getPackageName(selectedPackageType)}`;
+                
+                // Scroll to form
+                document.getElementById('rental').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        // Duration change handler
+        durationSelect.addEventListener('change', () => {
+            selectedPackageType = durationSelect.value;
+            updateTotalPrice();
+            
+            // Update selected package text
+            selectedPackage.textContent = `Paket: ${getPackageName(selectedPackageType)}`;
+        });
+        
+        // Select device function
+        function selectDevice(deviceId) {
+            selectedDevice = deviceId;
+            const device = devices[deviceId];
+            
+            // Update selected device info
+            selectedDeviceImg.src = device.img;
+            selectedDeviceName.textContent = device.name;
+            selectedDeviceDesc.textContent = device.desc;
+            selectedPackage.textContent = `Paket: ${getPackageName(selectedPackageType)}`;
+            
+            // Show selected device info
+            selectedDeviceInfo.style.display = 'flex';
+            
+            // Update total price
+            updateTotalPrice();
+        }
+        
+        // Update total price function
+        function updateTotalPrice() {
+            if (selectedDevice && selectedPackageType) {
+                const price = devices[selectedDevice].prices[selectedPackageType];
+                totalPrice.textContent = `Rp ${formatPrice(price)}`;
+            } else {
+                totalPrice.textContent = 'Rp 0';
+            }
+        }
+        
+        // Get package name
+        function getPackageName(duration) {
+            if (duration === '3') return 'Harian (3 hari)';
+            if (duration === '7') return 'Mingguan (7 hari)';
+            if (duration === '30') return 'Bulanan (30 hari)';
+            return '';
+        }
+        
+        // Format price
+        function formatPrice(price) {
+            return price.toLocaleString('id-ID');
+        }
+        
+        // Form submission
+        const rentalForm = document.getElementById('rentalForm');
+        const successModal = document.getElementById('successModal');
+        const closeModal = document.getElementById('closeModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        
+        rentalForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Show success modal
+            successModal.classList.add('active');
+            
+            // Reset form after 5 seconds
+            setTimeout(() => {
+                rentalForm.reset();
+                selectedDeviceInfo.style.display = 'none';
+                selectedDevice = null;
+                totalPrice.textContent = 'Rp 0';
+            }, 5000);
+        });
+        
+        // Close modal handlers
+        closeModal.addEventListener('click', () => {
+            successModal.classList.remove('active');
+        });
+        
+        closeModalBtn.addEventListener('click', () => {
+            successModal.classList.remove('active');
+        });
+        
+        // Close modal when clicking outside
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                successModal.classList.remove('active');
+            }
+        });
+        
+        // Set minimum date for start date
+        const today = new Date();
+        const formattedDate = today.toISOString().split('T')[0];
+        document.getElementById('startDate').setAttribute('min', formattedDate);
+        
+        // Set default start date to tomorrow
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const formattedTomorrow = tomorrow.toISOString().split('T')[0];
+        document.getElementById('startDate').value = formattedTomorrow;
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    mobileMenu.classList.remove('active');
+                    
+                    // Scroll to target
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Initialize with a default device
+        setTimeout(() => {
+            selectDevice('starlink-premium');
+            durationSelect.value = '7';
+            selectedPackageType = '7';
+            updateTotalPrice();
+        }, 1000);
+    </script>
+</body>
+</html>
